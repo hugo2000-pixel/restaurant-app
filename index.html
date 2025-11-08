@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lisbon Restaurants Guide</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #f8f9fa;
+      color: #333;
+    }
+
+    header {
+      background: #2b2d42;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .filter-section {
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+
+    select {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      padding: 1rem 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1rem;
+    }
+
+    .card-content h3 {
+      margin: 0 0 0.5rem;
+      color: #2b2d42;
+    }
+
+    .cuisine-tag {
+      background: #edf2f4;
+      color: #2b2d42;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      background: #2b2d42;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍴 Lisbon Restaurants Guide</h1>
+    <p>Discover 30 of the best restaurants, organized by cuisine</p>
+  </header>
+
+  <section class="filter-section">
+    <label for="filter">Filter by Cuisine:</label>
+    <select id="filter" onchange="filterRestaurants()">
+      <option value="all">All</option>
+      <option value="portuguese">Portuguese / Traditional</option>
+      <option value="seafood">Seafood</option>
+      <option value="vegetarian">Vegetarian / Vegan</option>
+      <option value="international">International / Fusion</option>
+      <option value="fine">Fine Dining</option>
+      <option value="casual">Casual / Trendy</option>
+    </select>
+  </section>
+
+  <main class="container" id="restaurantContainer">
+    <!-- Restaurants will be inserted here -->
+  </main>
+
+  <footer>
+    Made with ❤️ for food lovers in Lisbon
+  </footer>
+
+  <script>
+    const restaurants = [
+      { name: "Solar dos Presuntos", cuisine: "portuguese", image: "https://www.solardospresuntos.com/img4.jpg" },
+      { name: "Maria Catita", cuisine: "portuguese", image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/31/66/f7/c5/caption.jpg" },
+      { name: "Pica-Pau", cuisine: "portuguese", image: "https://culinarybackstreets.s3.us-east-2.amazonaws.com/culinarybackstreets/uploads/cb_lisbon_pica-pau_ab_dishes.jpg" },
+      { name: "Gambrinus", cuisine: "portuguese", image: "https://www.gambrinuslisboa.com/img/historia.jpg" },
+      { name: "Plano Restaurante", cuisine: "portuguese", image: "https://cdn.thefork.com/tf-lab/image/upload/restaurant/90a3a16a-ed26-41bc-9f4c-cfcc712a085c/79d18546-a725-4a2c-bc6d-185cf7a028e7.png" },
+
+      { name: "Cervejaria Ramiro", cuisine: "seafood", image: "https://migrationology.com/wp-content/uploads/2017/03/Cervejaria_Ramiro_Lisbon_Portugal.jpg" },
+      { name: "Cais na Preguiça", cuisine: "seafood", image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2f/98/5c/3a/caption.jpg" },
+      { name: "Five Oceans", cuisine: "seafood", image: "https://www.5oceanos.pt/lisboa/img/31.jpg" },
+      { name: "Cataplana (Uma Marisqueira)", cuisine: "seafood", image: "https://media.timeout.com/images/105166368/750/562/image.jpg" },
+      { name: "Taberna do Mar", cuisine: "seafood", image: "https://culinarybackstreets.s3.us-east-2.amazonaws.com/culinarybackstreets/uploads/cb_lisbon_taberna_do_mar_rc_final3.jpg" },
+
+      { name: "Senhor Uva", cuisine: "vegetarian", image: "https://images.happycow.net/venues/1024/20/55/hcmp205518_3618455.jpeg" },
+      { name: "Arkhe", cuisine: "vegetarian", image: "https://i0.wp.com/portugalconfidential.com/wp-content/uploads/2019/08/Arkhe-Lisbon-feature.jpg?fit=1400%2C734&ssl=1" },
+      { name: "AO Paraíso", cuisine: "vegetarian", image: "https://www.casalmisterio.com/wp-content/uploads/2022/10/21062776_cvrtY.jpg" },
+
+      { name: "Lisbonita Resto Bar", cuisine: "international", image: "https://cdn.thefork.com/tf-lab/image/upload/restaurant/831efe3a-3983-4a3a-b71b-a60f0861b63c/9d574d1a-c6d0-4e4b-ae0f-c9e607a38e32.jpg" },
+      { name: "The Kissaten", cuisine: "international", image: "https://ccmagazine.es/wp-content/uploads/2025/01/%40CHARLIEMCKAY-02241-scaled-1200x0-c-default.jpg" },
+
+      { name: "Prado", cuisine: "fine", image: "https://res.cloudinary.com/the-infatuation/image/upload/c_fill%2Cw_3840%2Car_4%3A3%2Cg_center%2Cf_auto/images/Prado_PR_Lisbon25_flx108" },
+      { name: "Alma", cuisine: "fine", image: "https://www.theworlds50best.com/discovery/filestore/jpg/ALMA_Espaco_Sala_interior.jpg" },
+      { name: "Belcanto", cuisine: "fine", image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/a3/09/00/dining-room.jpg" },
+      { name: "Cura", cuisine: "fine", image: "https://www.theworlds50best.com/discovery/filestore/jpg/Cura_interior.jpg" },
+      { name: "100 Maneiras", cuisine: "fine", image: "https://cdn.thefork.com/tf-lab/image/upload/restaurant/b81238a4-492e-4674-b9e8-92fe03a1e96c/b4254ad1-b051-4587-b35e-df25cb57d5ca.jpg" },
+
+      { name: "Frade dos Mares", cuisine: "casual", image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0f/47/8b/ee/polvo-a-lagareiro.jpg" },
+      { name: "Copo de Mar", cuisine: "casual", image: "https://media.timeout.com/images/105963849/750/422/image.jpg" },
+      { name: "Can the Can Lisboa", cuisine: "casual", image: "https://www.visitlisboa.com/rails/active_storage/blobs/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MTUzODAsInB1ciI6ImJsb2JfaWQifX0%3D--c187c5bc9ba6cefe035df82bbdf8337b564785af/can-the-can-7.jpg" },
+      { name: "Merendinha do Arco", cuisine: "casual", image: "https://media-cdn.tripadvisor.com/media/photo-s/0f/5c/0b/11/merendinha-do-arco.jpg" },
+      { name: "Taberna da Rua das Flores", cuisine: "casual", image: "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/08/ae/02/0d/taberna-da-rua-das-flores.jpg" },
+      { name: "Tasca da Esquina", cuisine: "casual", image: "https://cdn.thefork.com/tf-lab/image/upload/restaurant/d5df77b5-d039-4471-af73-87d588cb9760/b6fc9def-f274-45da-b94b-8fad779a5ea8.jpg" },
+      { name: "Time Out Market Lisboa", cuisine: "casual", image: "https://media.timeout.com/images/103410421/image.jpg" },
+      { name: "Se Te Planta", cuisine: "casual", image: "https://vegnews.com/media/W1siZiIsIjUzMjE4L3BvcnR1Z3Vlc2UgZm9vZC5wbmciXSxbInAiLCJjcm9wX3Jlc2l6ZWQiLCIxNTk5eDk0NSswKzAiLCIxNjAweDkwMF4iLHsiZm9ybWF0IjoianBnIn1dLFsicCIsIm9wdGltaXplIl1d/portuguese%20food.png?sha=bf8df013e54c471c" }
+    ];
+
+    const container = document.getElementById('restaurantContainer');
+
+    function displayRestaurants(list) {
+      container.innerHTML = '';
+      list.forEach(r => {
+        const card = document.createElement('div');
+        card.classList.add('card');
+        card.innerHTML = `
+          <img src="${r.image}" alt="${r.name}">
+          <div class="card-content">
+            <span class="cuisine-tag">${r.cuisine.replace('-', ' ').toUpperCase()}</span>
+            <h3>${r.name}</h3>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterRestaurants() {
+      const selected = document.getElementById('filter').value;
+      if (selected === 'all') {
+        displayRestaurants(restaurants);
+      } else {
+        const filtered = restaurants.filter(r => r.cuisine === selected);
+        displayRestaurants(filtered);
+      }
+    }
+
+    // initial render
+    displayRestaurants(restaurants);
+  </script>
+</body>
+</html>
